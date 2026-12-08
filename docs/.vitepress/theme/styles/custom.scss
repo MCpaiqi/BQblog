@@ -1,0 +1,659 @@
+/* ==========================================================================
+   MCpaiqi Blog — Apple iOS 26 Liquid Glass Theme (inspired by 0kzh/glisse)
+   ========================================================================== */
+
+:root {
+  /* Liquid Glass optical surface tokens (Light - crystal clear iOS 26) */
+  --bq-glass-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.1) 55%,
+    rgba(244, 248, 255, 0.18) 100%
+  );
+  --bq-glass-bg-solid: rgba(255, 255, 255, 0.18);
+  --bq-glass-bg-strong: rgba(255, 255, 255, 0.14);
+  --bq-glass-border: rgba(255, 255, 255, 0.68);
+  --bq-glass-border-outer: rgba(15, 23, 42, 0.08);
+  --bq-glass-border-hover: color-mix(in srgb, var(--vp-c-brand-1) 42%, rgba(255, 255, 255, 0.9));
+
+  /* Multi-layered specular bevel rim (Apple Liquid Glass signature) */
+  --bq-lg-rim:
+    inset 0 1px 1px rgba(255, 255, 255, 0.88),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.25),
+    inset 1px 0 1px rgba(255, 255, 255, 0.45),
+    inset -1px 0 1px rgba(15, 23, 42, 0.04);
+  --bq-lg-rim-strong:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.35),
+    inset 1px 0 1px rgba(255, 255, 255, 0.55);
+
+  --bq-glass-shadow:
+    var(--bq-lg-rim),
+    0 2px 6px rgba(15, 23, 42, 0.04),
+    0 12px 32px -8px rgba(15, 23, 42, 0.09);
+  --bq-glass-shadow-hover:
+    var(--bq-lg-rim-strong),
+    0 6px 16px -4px rgba(15, 23, 42, 0.08),
+    0 22px 44px -10px color-mix(in srgb, var(--vp-c-brand-1) 20%, rgba(15, 23, 42, 0.14));
+
+  --bq-lg-sheen-color: rgba(255, 255, 255, 0.55);
+  --bq-radius-md: 16px;
+  --bq-radius-lg: 22px;
+  --bq-radius-pill: 999px;
+  --bq-ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Teek token alignment */
+  --tk-home-bg-color: #eef3fb;
+  --tk-line-color: rgba(15, 23, 42, 0.08);
+  --tk-card-shadow: var(--bq-glass-shadow);
+  --tk-hover-shadow: var(--bq-glass-shadow-hover);
+}
+
+:root.dark {
+  /* Liquid Glass optical surface tokens (Dark - crystal clear iOS 26) */
+  --bq-glass-bg: linear-gradient(
+    145deg,
+    rgba(38, 42, 56, 0.22) 0%,
+    rgba(24, 27, 37, 0.1) 55%,
+    rgba(30, 34, 48, 0.16) 100%
+  );
+  --bq-glass-bg-solid: rgba(28, 31, 42, 0.16);
+  --bq-glass-bg-strong: rgba(24, 27, 38, 0.14);
+  --bq-glass-border: rgba(255, 255, 255, 0.16);
+  --bq-glass-border-outer: rgba(255, 255, 255, 0.08);
+  --bq-glass-border-hover: color-mix(in srgb, var(--vp-c-brand-1) 52%, rgba(255, 255, 255, 0.28));
+
+  --bq-lg-rim:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.24),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.05),
+    inset 1px 0 0.5px rgba(255, 255, 255, 0.12),
+    inset -1px 0 0.5px rgba(0, 0, 0, 0.25);
+  --bq-lg-rim-strong:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.08),
+    inset 1px 0 1px rgba(255, 255, 255, 0.18);
+
+  --bq-glass-shadow:
+    var(--bq-lg-rim),
+    0 4px 12px rgba(0, 0, 0, 0.28),
+    0 16px 36px -8px rgba(0, 0, 0, 0.45);
+  --bq-glass-shadow-hover:
+    var(--bq-lg-rim-strong),
+    0 8px 20px -4px rgba(0, 0, 0, 0.45),
+    0 24px 48px -10px color-mix(in srgb, var(--vp-c-brand-1) 28%, rgba(0, 0, 0, 0.6));
+
+  --bq-lg-sheen-color: rgba(255, 255, 255, 0.16);
+
+  --tk-home-bg-color: #0e1118;
+  --tk-line-color: rgba(255, 255, 255, 0.09);
+  --tk-card-shadow: var(--bq-glass-shadow);
+  --tk-hover-shadow: var(--bq-glass-shadow-hover);
+}
+
+/* --------------------------------------------------------------------------
+   Ambient Chromatic Canvas (gives Liquid Glass rich color to refract)
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--tk-home-bg-color);
+  background-image:
+    radial-gradient(at 14% 12%, rgba(96, 165, 250, 0.18) 0px, transparent 48%),
+    radial-gradient(at 86% 18%, rgba(167, 139, 250, 0.16) 0px, transparent 46%),
+    radial-gradient(at 72% 82%, rgba(56, 189, 248, 0.14) 0px, transparent 52%),
+    radial-gradient(at 18% 85%, rgba(244, 114, 182, 0.1) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+:root.dark body {
+  background-image:
+    radial-gradient(at 15% 15%, rgba(59, 130, 246, 0.16) 0px, transparent 48%),
+    radial-gradient(at 85% 20%, rgba(139, 92, 246, 0.15) 0px, transparent 46%),
+    radial-gradient(at 75% 85%, rgba(14, 165, 233, 0.12) 0px, transparent 50%),
+    radial-gradient(at 20% 82%, rgba(99, 102, 241, 0.12) 0px, transparent 50%);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--vp-c-brand-1) 24%, transparent);
+  color: var(--vp-c-text-1);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--vp-c-text-3) 34%, transparent);
+  border-radius: 999px;
+
+  &:hover {
+    background: color-mix(in srgb, var(--vp-c-brand-1) 62%, transparent);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   iOS 26 Floating Liquid Glass Capsule Navbar
+   -------------------------------------------------------------------------- */
+.VPNavBar:not(.home.top) {
+  background: var(--bq-glass-bg-strong) !important;
+  backdrop-filter: blur(10px) saturate(215%) brightness(1.05);
+  -webkit-backdrop-filter: blur(10px) saturate(215%) brightness(1.05);
+  border: 1px solid var(--bq-glass-border) !important;
+  box-shadow:
+    var(--bq-lg-rim-strong),
+    0 10px 34px -10px rgba(15, 23, 42, 0.16) !important;
+  transition:
+    background-color 0.35s var(--bq-ease-spring),
+    box-shadow 0.35s var(--bq-ease-spring),
+    border-color 0.35s ease,
+    border-radius 0.35s var(--bq-ease-spring);
+}
+
+@supports (backdrop-filter: url(#bq-liquid-refract) blur(18px)) {
+  .VPNavBar:not(.home.top) {
+    backdrop-filter: url(#bq-liquid-refract) blur(8px) saturate(215%) brightness(1.04);
+  }
+}
+
+@media (min-width: 960px) {
+  .VPNavBar:not(.home.top) {
+    position: relative !important;
+    top: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    margin: 10px auto 0 !important;
+    width: min(1280px, calc(100% - 36px)) !important;
+    max-width: calc(100% - 36px) !important;
+    height: calc(var(--vp-nav-height) - 8px) !important;
+    border-radius: var(--bq-radius-pill) !important;
+    padding: 0 24px !important;
+    box-sizing: border-box !important;
+  }
+
+  .VPNavBar:not(.home.top) .wrapper {
+    padding: 0 !important;
+    height: 100% !important;
+  }
+
+  .VPNavBar:not(.home.top) .container {
+    max-width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+  }
+
+  .VPNavBar:not(.home.top) .title,
+  .VPNavBar:not(.home.top) .VPNavBarTitle,
+  .VPNavBar:not(.home.top) .VPNavBarTitle .title,
+  .VPNavBar:not(.home.top) .content,
+  .VPNavBar:not(.home.top) .content-body {
+    height: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .VPNavBar:not(.home.top) .title,
+  .VPNavBar:not(.home.top) .VPNavBarTitle,
+  .VPNavBar:not(.home.top) .VPNavBarTitle .title {
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .VPNavBar.has-sidebar:not(.home.top) .title {
+    position: static !important;
+    width: auto !important;
+    margin-right: 20px !important;
+  }
+
+  .VPNavBar.has-sidebar:not(.home.top) .content {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    flex: 1 !important;
+  }
+}
+
+.VPNavBar:not(.home.top) .wrapper,
+.VPNavBar:not(.home.top) .container,
+.VPNavBar:not(.home.top) .title,
+.VPNavBar:not(.home.top) .content,
+.VPNavBar:not(.home.top) .content-body,
+.VPNavBar.has-sidebar .title,
+.VPNavBar.has-sidebar .content-body {
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: none !important;
+}
+
+.VPNavBar .divider,
+.VPNavBar .curtain {
+  display: none !important;
+}
+
+/* Dropdown menu Liquid Glass */
+.VPMenu {
+  background: var(--bq-glass-bg-solid) !important;
+  backdrop-filter: blur(24px) saturate(200%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(200%) !important;
+  border: 1px solid var(--bq-glass-border) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    var(--bq-lg-rim-strong),
+    0 16px 40px -10px rgba(15, 23, 42, 0.22) !important;
+}
+
+.VPNavBarTitle .logo {
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.75),
+    0 4px 12px rgba(15, 23, 42, 0.16);
+  transition: transform 0.4s var(--bq-ease-spring), box-shadow 0.35s ease;
+
+  &:hover {
+    transform: rotate(12deg) scale(1.08);
+  }
+}
+
+/* Liquid Glass Search Pill */
+.VPNavBarSearchButton,
+.DocSearch-Button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 36px !important;
+  padding: 0 16px !important;
+  border-radius: var(--bq-radius-pill) !important;
+  border: 1px solid var(--bq-glass-border-outer) !important;
+  background: rgba(15, 23, 42, 0.08) !important;
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.45) !important;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.3s var(--bq-ease-spring),
+    background-color 0.25s ease,
+    transform 0.3s var(--bq-ease-spring);
+
+  .button-container,
+  .DocSearch-Button-Container {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px;
+    height: 100%;
+  }
+
+  .vpi-search,
+  .DocSearch-Search-Icon {
+    margin: 0 !important;
+    flex-shrink: 0;
+  }
+
+  .button-placeholder,
+  .DocSearch-Button-Placeholder {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+  }
+
+  /* 隐藏 Ctrl+K 快捷键徽标，保持更纯粹的 iOS 液态玻璃搜索胶囊 */
+  .keys,
+  .DocSearch-Button-Keys {
+    display: none !important;
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+    background: rgba(15, 23, 42, 0.13) !important;
+    border-color: var(--bq-glass-border-hover) !important;
+  }
+}
+
+:root.dark .VPNavBarSearchButton,
+:root.dark .DocSearch-Button {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.22) !important;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+  }
+}
+
+/* Homepage banner navbar: dark-tinted liquid glass search pill so white text stays crisp */
+.VPNavBar.home .VPNavBarSearchButton,
+.VPNavBar.home .DocSearch-Button {
+  background: rgba(15, 23, 42, 0.28) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.35),
+    0 4px 14px -4px rgba(0, 0, 0, 0.18) !important;
+
+  &:hover {
+    background: rgba(15, 23, 42, 0.42) !important;
+    border-color: rgba(255, 255, 255, 0.48) !important;
+  }
+}
+
+.VPLocalNav {
+  background: var(--bq-glass-bg-strong) !important;
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  border-bottom: 1px solid var(--bq-glass-border);
+}
+
+/* --------------------------------------------------------------------------
+   Home Banner — Liquid Glass Typography & Sculpted Subtitle Pill
+   -------------------------------------------------------------------------- */
+.tk-banner {
+  .tk-banner-content {
+    text-shadow: 0 6px 28px rgba(0, 0, 0, 0.38);
+  }
+
+  .tk-banner-content__title {
+    letter-spacing: 0.04em;
+    font-weight: 700;
+  }
+
+  .tk-banner-content__desc {
+    padding: 8px 22px;
+    border-radius: var(--bq-radius-pill);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.08) 100%
+    );
+    backdrop-filter: blur(18px) saturate(190%);
+    -webkit-backdrop-filter: blur(18px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    box-shadow:
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.55),
+      inset 0 -1px 0.5px rgba(255, 255, 255, 0.12),
+      0 12px 32px -8px rgba(0, 0, 0, 0.32);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Liquid Glass Cards (Dynamic Specular Rim + Pointer-Tracking Sheen)
+   -------------------------------------------------------------------------- */
+.tk-post-item-list,
+.tk-post-item-card,
+.tk-page-card {
+  position: relative;
+  background: var(--bq-glass-bg) !important;
+  backdrop-filter: blur(10px) saturate(210%) brightness(1.03);
+  -webkit-backdrop-filter: blur(10px) saturate(210%) brightness(1.03);
+  border: 1px solid var(--bq-glass-border);
+  outline: 1px solid var(--bq-glass-border-outer);
+  border-radius: var(--bq-radius-lg) !important;
+  box-shadow: var(--bq-glass-shadow) !important;
+  overflow: hidden;
+  transition:
+    transform 0.38s var(--bq-ease-spring),
+    box-shadow 0.38s var(--bq-ease-spring),
+    border-color 0.32s ease !important;
+
+  /* Dynamic pointer-following liquid specular sheen */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+    opacity: calc(var(--lg-active, 0) * 1);
+    background: radial-gradient(
+      340px circle at var(--lg-x, 50%) var(--lg-y, 50%),
+      var(--bq-lg-sheen-color),
+      transparent 65%
+    );
+    transition: opacity 0.35s ease;
+  }
+
+  &:hover {
+    transform: translateY(-4px) scale(1.004) !important;
+    border-color: var(--bq-glass-border-hover);
+    box-shadow: var(--bq-glass-shadow-hover) !important;
+  }
+}
+
+/* Article list layout & cover zoom */
+.tk-post-item-list {
+  margin-bottom: 18px;
+
+  .tk-post-item-list__left {
+    padding: 20px 26px;
+  }
+
+  .tk-post-item-list__left__title {
+    font-size: 19px;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    transition: color 0.22s ease;
+
+    &:hover {
+      color: var(--vp-c-brand-1);
+    }
+  }
+
+  .tk-post-item-list__left__excerpt .excerpt {
+    line-height: 1.7;
+  }
+
+  .tk-post-item-list__right .cover.full .cover-img {
+    transition: transform 0.6s var(--bq-ease-spring);
+  }
+
+  &:hover .tk-post-item-list__right .cover.full .cover-img {
+    transform: scale(1.06);
+  }
+}
+
+/* Blogger card & sidebar widgets */
+.tk-my {
+  border-radius: var(--bq-radius-lg);
+  overflow: hidden;
+
+  .tk-my__avatar img {
+    box-shadow:
+      0 0 0 3px rgba(255, 255, 255, 0.85),
+      0 10px 26px rgba(0, 0, 0, 0.22);
+  }
+
+  .tk-my__icons a {
+    border-radius: 12px;
+    transition: transform 0.3s var(--bq-ease-spring), color 0.25s ease, background-color 0.25s ease;
+
+    &:hover {
+      transform: translateY(-2px) scale(1.06);
+    }
+  }
+}
+
+/* Liquid Glass Tags & Category Pills */
+.tk-home-tag__list a,
+.tk-tag__list a {
+  border-radius: var(--bq-radius-pill) !important;
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.35);
+  transition: transform 0.28s var(--bq-ease-spring), box-shadow 0.28s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Friend link hover */
+.tk-friend-link__list__item {
+  border-radius: 14px;
+  transition: background-color 0.25s ease, transform 0.28s var(--bq-ease-spring);
+
+  &:hover {
+    transform: translateX(4px);
+  }
+}
+
+/* Liquid Glass Pagination Pills */
+.tk-pagination .tk-pagination__item,
+.tk-pagination button {
+  border-radius: var(--bq-radius-pill) !important;
+  transition: all 0.28s var(--bq-ease-spring);
+}
+
+/* --------------------------------------------------------------------------
+   Article Reading Experience (.vp-doc)
+   -------------------------------------------------------------------------- */
+.vp-doc {
+  font-size: 15.5px;
+  line-height: 1.82;
+  letter-spacing: 0.01em;
+
+  p {
+    margin: 16px 0;
+  }
+
+  h2 {
+    margin-top: 44px;
+    padding-top: 24px;
+    border-top: 1px solid var(--tk-line-color);
+    letter-spacing: -0.015em;
+  }
+
+  h3 {
+    letter-spacing: -0.01em;
+  }
+
+  :not(pre) > code {
+    padding: 2px 7px;
+    border-radius: 8px;
+    font-size: 0.88em;
+    background-color: color-mix(in srgb, var(--vp-c-brand-1) 10%, var(--vp-c-bg-soft));
+    border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 16%, transparent);
+  }
+
+  div[class*="language-"] {
+    border-radius: var(--bq-radius-md);
+    border: 1px solid var(--bq-glass-border-outer);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 8px 24px -8px rgba(15, 23, 42, 0.1);
+    overflow: hidden;
+  }
+
+  img {
+    border-radius: var(--bq-radius-md);
+    border: 1px solid var(--bq-glass-border-outer);
+    box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.16);
+  }
+
+  blockquote {
+    border-left: 3.5px solid var(--vp-c-brand-1);
+    border-radius: 0 var(--bq-radius-md) var(--bq-radius-md) 0;
+    background: var(--bq-glass-bg);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    box-shadow: var(--bq-lg-rim);
+    padding: 12px 18px;
+  }
+
+  .custom-block {
+    border-radius: var(--bq-radius-md);
+    border: 1px solid var(--bq-glass-border);
+    backdrop-filter: blur(14px) saturate(170%);
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    box-shadow: var(--bq-lg-rim);
+  }
+
+  table {
+    border-radius: var(--bq-radius-md);
+    overflow: hidden;
+    border: 1px solid var(--bq-glass-border-outer);
+  }
+
+  th {
+    background-color: var(--vp-c-bg-soft);
+    font-weight: 600;
+  }
+}
+
+:root.dark .vp-doc div[class*="language-"] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 28px -8px rgba(0, 0, 0, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   Liquid Glass Floating Orbs (Back-to-top / To-comment)
+   -------------------------------------------------------------------------- */
+.tk-right-bottom-button__button {
+  background: var(--bq-glass-bg-strong) !important;
+  backdrop-filter: blur(20px) saturate(200%) brightness(1.04);
+  -webkit-backdrop-filter: blur(20px) saturate(200%) brightness(1.04);
+  border: 1px solid var(--bq-glass-border) !important;
+  box-shadow:
+    var(--bq-lg-rim-strong),
+    0 10px 26px -6px rgba(15, 23, 42, 0.2) !important;
+  transition:
+    transform 0.35s var(--bq-ease-spring),
+    border-color 0.25s ease,
+    box-shadow 0.35s var(--bq-ease-spring);
+
+  &:hover {
+    transform: translateY(-3px) scale(1.06);
+    border-color: var(--bq-glass-border-hover) !important;
+  }
+}
+
+@supports (backdrop-filter: url(#bq-liquid-refract) blur(16px)) {
+  .tk-right-bottom-button__button {
+    backdrop-filter: url(#bq-liquid-refract) blur(16px) saturate(195%);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile & Reduced Motion
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .tk-post-item-list .tk-post-item-list__left {
+    padding: 16px 18px;
+  }
+
+  .tk-post-item-list .tk-post-item-list__left__title {
+    font-size: 17px;
+  }
+
+  .vp-doc {
+    font-size: 15px;
+    line-height: 1.78;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .tk-post-item-list,
+  .tk-post-item-card,
+  .tk-page-card,
+  .VPNavBarTitle .logo,
+  .tk-right-bottom-button__button {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .tk-post-item-list::after,
+  .tk-post-item-card::after,
+  .tk-page-card::after {
+    display: none;
+  }
+}

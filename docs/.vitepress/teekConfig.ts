@@ -5,6 +5,18 @@ export const teekConfig = defineTeekConfig({
   teekHome: true, // 是否开启博客首页
   vpHome: false, // 是否隐藏 VP 首页
   sidebarTrigger: true, // 是否开启侧边栏折叠功能
+  anchorScroll: true, // 阅读时自动更新标题锚点
+  windowTransition: true, // 全局渐入过渡动画
+  viewTransition: {
+    enabled: true,
+    mode: "out-in",
+    duration: 400,
+    easing: "ease-in-out",
+  },
+  backTop: {
+    enabled: true,
+    content: "progress",
+  },
   author: { name: "MCpaiqi", link: "https://github.com/MCpaiqi" },
 
   // 首页 Banner 配置
@@ -14,8 +26,9 @@ export const teekConfig = defineTeekConfig({
     bgStyle: "fullImg",
     imgSrc: ["/blog/bg1.webp", "/blog/bg2.webp", "/blog/bg4.webp"],
     imgInterval: 15000,
+    imgWaves: true,
     mask: true,
-    maskBg: "rgba(0, 0, 0, 0.4)",
+    maskBg: "rgba(15, 23, 42, 0.42)",
     descStyle: "types",
     description: [
       "冲就完事了！—— MCpaiqi",
@@ -133,6 +146,11 @@ export const teekConfig = defineTeekConfig({
 
   // 代码块
   codeBlock: {
+    enabled: true,
+    collapseHeight: 700,
+    overlay: true,
+    overlayHeight: 420,
+    langTextTransform: "uppercase",
     copiedDone: (TkMessage) => TkMessage.success("复制成功！"),
   },
 
@@ -145,8 +163,8 @@ export const teekConfig = defineTeekConfig({
     dateFormat: "yyyy-MM-dd",
     showAuthor: true,
     showCreateDate: true,
-    showCategory: false,
-    showTag: false,
+    showCategory: true,
+    showTag: true,
   },
 
   // 面包屑

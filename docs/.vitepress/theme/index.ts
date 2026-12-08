@@ -13,11 +13,11 @@ import "vitepress-theme-teek/theme-chalk/tk-mark.css"; // <mark></mark> 样式
 import "vitepress-theme-teek/theme-chalk/tk-blockquote.css"; // > 引用块样式
 import "vitepress-theme-teek/theme-chalk/tk-index-rainbow.css"; // 首页图片彩虹动画
 import "vitepress-theme-teek/theme-chalk/tk-banner-desc-gradient.css"; // 博客风格 Banner 描述渐变样式
-import "vitepress-theme-teek/theme-chalk/tk-home-card-hover.css"; // 首页卡片悬停效果
 import "vitepress-theme-teek/theme-chalk/tk-fade-up-animation.css"; // 首次加载的动画效果
 
 import "./styles/code-bg.scss";
 import "./styles/iframe.scss";
+import "./styles/custom.scss";
 
 export default {
   extends: Teek,
