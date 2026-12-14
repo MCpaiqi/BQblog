@@ -1,3 +1,8 @@
+---
+top: true
+sticky: 3
+---
+
 # claude code cli安装
 
 ### 使用官方脚本安装

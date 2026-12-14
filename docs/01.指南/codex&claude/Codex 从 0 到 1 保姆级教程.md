@@ -8,7 +8,7 @@ categories:
 tags:
   - 指南
 top: true
-sticky: 10
+sticky: 2
 coverImg: https://bqblog.pages.dev/blog/codex.webp
 codeBlock:
   collapseHeight: false

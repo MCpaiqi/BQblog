@@ -107,4 +107,4 @@ pause
 
 ![server-12](server-12.png)
 
-如果是自己有其他带有公网ip的云服务器，可看[MC内网穿透教程 | MCpaiqi 的博客](https://bqblog.pages.dev/reference/mc-tunnel.html)
+如果是自己有其他带有公网ip的云服务器，可看[MC内网穿透教程 | zbbqq 的博客](https://bqblog.pages.dev/reference/mc-tunnel.html)

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MCpaiqi Blog — Apple iOS 26 Liquid Glass Theme (inspired by 0kzh/glisse)
+   zbbqq Blog — Apple iOS 26 Liquid Glass Theme (inspired by 0kzh/glisse)
    ========================================================================== */
 
 :root {
@@ -470,14 +470,38 @@ body {
       0 10px 26px rgba(0, 0, 0, 0.22);
   }
 
-  .tk-my__icons a {
-    border-radius: 12px;
-    transition: transform 0.3s var(--bq-ease-spring), color 0.25s ease, background-color 0.25s ease;
-
-    &:hover {
-      transform: translateY(-2px) scale(1.06);
-    }
+  .blogger-links {
+    position: relative;
+    z-index: 3; /* Keep icons above the card's pointer highlight. */
+    justify-content: center;
+    gap: 0;
+    margin: 0 auto 5px;
+    max-width: 316px;
+    padding: 2px 4px;
+    border-radius: var(--bq-radius-pill);
+    background: var(--bq-glass-bg);
+    border: 1px solid var(--bq-glass-border);
+    -webkit-backdrop-filter: blur(7px) saturate(170%) brightness(1.08);
+    backdrop-filter: blur(7px) saturate(170%) brightness(1.08);
+    box-shadow: var(--bq-lg-rim-strong), 0 4px 14px rgba(15, 23, 42, 0.12);
   }
+
+  .blogger-links .social-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+:root.dark .tk-my .blogger-links {
+  -webkit-backdrop-filter: blur(7px) saturate(165%) brightness(0.68);
+  backdrop-filter: blur(7px) saturate(165%) brightness(0.68);
+}
+
+:is(.blogger-links, .footer-links) .contact {
+  background: var(--bq-glass-bg), color-mix(in srgb, var(--vp-c-bg-elv) 62%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border-color: var(--bq-glass-border);
 }
 
 /* Liquid Glass Tags & Category Pills */

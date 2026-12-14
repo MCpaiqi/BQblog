@@ -8,7 +8,7 @@ categories:
 tags:
   - 指南
 top: true
-sticky: 10
+sticky: 1
 coverImg: https://bqblog.pages.dev/blog/ai-subscribe.webp
 codeBlock:
   collapseHeight: false

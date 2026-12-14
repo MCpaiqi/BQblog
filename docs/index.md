@@ -1,8 +1,10 @@
 ---
 layout: home
+# 首页的博主卡片和页脚由 ContactLinks 统一渲染社交图标
+social: []
 
 hero:
-  name: MCpaiqi
+  name: zbbqq
   text: 的个人博客
   tagline: 冲就完事了！记录学习、思考与成长。
   actions:
@@ -14,7 +16,7 @@ hero:
       link: https://github.com/MCpaiqi
   image:
     src: /teek-logo-large.png
-    alt: MCpaiqi Blog
+    alt: zbbqq Blog
 
 features:
   - icon: 📝

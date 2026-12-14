@@ -17,12 +17,12 @@ export const teekConfig = defineTeekConfig({
     enabled: true,
     content: "progress",
   },
-  author: { name: "MCpaiqi", link: "https://github.com/MCpaiqi" },
+  author: { name: "zbbqq", link: "https://github.com/MCpaiqi" },
 
   // 首页 Banner 配置
   banner: {
     enabled: true,
-    name: "MCpaiqi",
+    name: "zbbqq",
     bgStyle: "fullImg",
     imgSrc: ["/blog/bg1.webp", "/blog/bg2.webp", "/blog/bg4.webp"],
     imgInterval: 15000,
@@ -31,14 +31,14 @@ export const teekConfig = defineTeekConfig({
     maskBg: "rgba(15, 23, 42, 0.42)",
     descStyle: "types",
     description: [
-      "冲就完事了！—— MCpaiqi",
+      "冲就完事了！—— zbbqq",
       "积跬步以至千里，致敬每个爱学习的你。",
     ],
   },
 
   // 博主信息卡片
   blogger: {
-    name: "MCpaiqi",
+    name: "zbbqq",
     slogan: "冲就完事了！",
     avatar: "/avatar.png",
     shape: "circle-rotate",
@@ -96,8 +96,26 @@ export const teekConfig = defineTeekConfig({
         avatar: "https://hunsil-sudo.github.io/assets/%E5%9B%BE%E6%A0%87/%E9%87%91%E6%AF%9B.jpg",
         link: "https://hunsil-sudo.github.io/",
       },
+      {
+        name: "2hi5hu's Blog",
+        desc: "ctf-misc糕手",
+        avatar: "https://2hi5hu.cn/avatar-bakr.jpg",
+        link: "https://2hi5hu.cn/",
+      },
+      {
+        name: "heart22's Blog",
+        desc: "ctf-pwn糕手",
+        avatar: "https://heart22.top/images/head.jpg",
+        link: "https://heart22.top/",
+      },
+      {
+        name: "Luc1f3r's Blog",
+        desc: "ctf-web糕手",
+        avatar: "https://blog.luc1f3r.top/avatar.png",
+        link: "https://blog.luc1f3r.top/zh-cn/",
+      },
     ],
-    limit: 5,
+    limit: 7,
   },
   docAnalysis: {
     enabled: true,
@@ -140,7 +158,7 @@ export const teekConfig = defineTeekConfig({
     },
     copyright: {
       createYear: 2025,
-      suffix: "MCpaiqi",
+      suffix: "zbbqq",
     },
   },
 

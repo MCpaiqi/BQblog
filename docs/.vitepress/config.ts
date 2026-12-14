@@ -6,8 +6,8 @@ export default defineConfig({
   extends: teekConfig,
 
   lang: 'zh-CN',
-  title: 'MCpaiqi 的博客',
-  description: 'MCpaiqi 的个人技术博客，记录折腾、CTF、AI 工具与开发实践',
+  title: 'zbbqq 的博客',
+  description: 'zbbqq 的个人技术博客，记录折腾、CTF、AI 工具与开发实践',
 
   head: [
     ['link', { rel: 'icon', href: '/favicon.ico' }],
@@ -20,7 +20,7 @@ export default defineConfig({
 
   themeConfig: {
     logo: '/avatar.png',
-    siteTitle: 'MCpaiqi',
+    siteTitle: 'zbbqq',
     nav: [
       { text: '首页', link: '/' },
       { text: '文章目录', link: '/guide' },
@@ -33,6 +33,7 @@ export default defineConfig({
           { text: '文章清单', link: '/articleOverview' },
         ],
       },
+      { text: '关于我', link: '/about' },
       { text: '赞赏支持', link: '/personal' },
     ],
     search: {

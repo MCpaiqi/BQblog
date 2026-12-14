@@ -2,7 +2,7 @@
   "private": true,
   "name": "bqblog",
   "version": "1.0.0",
-  "description": "MCpaiqi 的个人博客 - 基于 VitePress Teek 主题",
+  "description": "zbbqq 的个人博客 - 基于 VitePress Teek 主题",
   "type": "module",
   "scripts": {
     "docs:dev": "vitepress dev docs",
@@ -10,6 +10,7 @@
     "docs:preview": "vitepress preview docs"
   },
   "devDependencies": {
+    "@iconify-json/simple-icons": "^1.2.85",
     "echarts": "^5.6.0",
     "sass": "^1.89.1",
     "vitepress": "^1.6.4",
