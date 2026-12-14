@@ -4,7 +4,7 @@ layout: home
 social: []
 
 hero:
-  name: zbbqq
+  name: Lucian Zhuang
   text: 的个人博客
   tagline: 冲就完事了！记录学习、思考与成长。
   actions:
@@ -16,7 +16,7 @@ hero:
       link: https://github.com/MCpaiqi
   image:
     src: /teek-logo-large.png
-    alt: zbbqq Blog
+    alt: Lucian Zhuang Blog
 
 features:
   - icon: 📝

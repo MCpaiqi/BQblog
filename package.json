@@ -2,7 +2,7 @@
   "private": true,
   "name": "bqblog",
   "version": "1.0.0",
-  "description": "zbbqq 的个人博客 - 基于 VitePress Teek 主题",
+  "description": "Lucian Zhuang 的个人博客 - 基于 VitePress Teek 主题",
   "type": "module",
   "scripts": {
     "docs:dev": "vitepress dev docs",

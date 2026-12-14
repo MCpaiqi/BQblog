@@ -1,6 +1,8 @@
 import { defineTeekConfig } from "vitepress-theme-teek/config";
 import { version } from "vitepress-theme-teek/es/version";
 
+export const authorName = "Lucian Zhuang";
+
 export const teekConfig = defineTeekConfig({
   teekHome: true, // 是否开启博客首页
   vpHome: false, // 是否隐藏 VP 首页
@@ -17,12 +19,12 @@ export const teekConfig = defineTeekConfig({
     enabled: true,
     content: "progress",
   },
-  author: { name: "zbbqq", link: "https://github.com/MCpaiqi" },
+  author: { name: authorName, link: "https://github.com/MCpaiqi" },
 
   // 首页 Banner 配置
   banner: {
     enabled: true,
-    name: "zbbqq",
+    name: authorName,
     bgStyle: "fullImg",
     imgSrc: ["/blog/bg1.webp", "/blog/bg2.webp", "/blog/bg4.webp"],
     imgInterval: 15000,
@@ -31,14 +33,14 @@ export const teekConfig = defineTeekConfig({
     maskBg: "rgba(15, 23, 42, 0.42)",
     descStyle: "types",
     description: [
-      "冲就完事了！—— zbbqq",
+      `冲就完事了！—— ${authorName}`,
       "积跬步以至千里，致敬每个爱学习的你。",
     ],
   },
 
   // 博主信息卡片
   blogger: {
-    name: "zbbqq",
+    name: authorName,
     slogan: "冲就完事了！",
     avatar: "/avatar.png",
     shape: "circle-rotate",
@@ -158,7 +160,7 @@ export const teekConfig = defineTeekConfig({
     },
     copyright: {
       createYear: 2025,
-      suffix: "zbbqq",
+      suffix: authorName,
     },
   },
 

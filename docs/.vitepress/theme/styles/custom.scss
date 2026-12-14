@@ -1,5 +1,5 @@
 /* ==========================================================================
-   zbbqq Blog — Apple iOS 26 Liquid Glass Theme (inspired by 0kzh/glisse)
+   Lucian Zhuang Blog — Apple iOS 26 Liquid Glass Theme (inspired by 0kzh/glisse)
    ========================================================================== */
 
 :root {
@@ -361,6 +361,7 @@ body {
   }
 
   .tk-banner-content__title {
+    font-size: min(var(--tk-banner-title-text), 11vw);
     letter-spacing: 0.04em;
     font-weight: 700;
   }
@@ -646,6 +647,24 @@ body {
 /* --------------------------------------------------------------------------
    Mobile & Reduced Motion
    -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .VPNavBar .DocSearch-Button {
+    width: auto;
+    padding-inline: 10px !important;
+  }
+
+  .tk-banner .tk-banner-content__desc {
+    font-size: min(var(--tk-banner-desc-text), 4.6vw);
+    padding-inline: 14px;
+  }
+}
+
+@media (max-width: 359px) {
+  .VPNavBar .DocSearch-Button .DocSearch-Button-Placeholder {
+    display: none !important;
+  }
+}
+
 @media (max-width: 768px) {
   .tk-post-item-list .tk-post-item-list__left {
     padding: 16px 18px;

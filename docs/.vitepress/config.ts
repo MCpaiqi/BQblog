@@ -1,13 +1,13 @@
 import { defineConfig } from 'vitepress'
-import { teekConfig } from './teekConfig'
+import { authorName, teekConfig } from './teekConfig'
 
 // Teek 主题核心配置（Vite 插件、Markdown 扩展等）
 export default defineConfig({
   extends: teekConfig,
 
   lang: 'zh-CN',
-  title: 'zbbqq 的博客',
-  description: 'zbbqq 的个人技术博客，记录折腾、CTF、AI 工具与开发实践',
+  title: `${authorName} 的博客`,
+  description: `${authorName} 的个人技术博客，记录折腾、CTF、AI 工具与开发实践`,
 
   head: [
     ['link', { rel: 'icon', href: '/favicon.ico' }],
@@ -20,7 +20,7 @@ export default defineConfig({
 
   themeConfig: {
     logo: '/avatar.png',
-    siteTitle: 'zbbqq',
+    siteTitle: authorName,
     nav: [
       { text: '首页', link: '/' },
       { text: '文章目录', link: '/guide' },
